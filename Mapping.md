@@ -2,7 +2,7 @@
 ## Common Usage
 You need to create a class inheriting from **CollectionMapperRavenDB** class.
 
-Use the **Map** method to map the class between angle brackets to a particular collection.
+Use the **Map** method to map the class between angle brackets to a particular collection:
 
 ```csharp
 public class MyMapper : CollectionMapperRavenDB
