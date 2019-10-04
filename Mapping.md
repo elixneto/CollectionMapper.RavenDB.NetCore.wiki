@@ -55,7 +55,7 @@ public class MyMapper : CollectionMapperRavenDB
     }
 }
 ```
-In the example above, all mappings of class **FuitsMapper** come into **MyMapper**
+In the above example, all mappings of class **FuitsMapper** come into **MyMapper**
 
 # Setting into RavenDB DocumentStore
 ```csharp
