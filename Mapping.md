@@ -39,6 +39,30 @@ public class FruitsMapper : CollectionMapperRavenDB
 }
 ```
 
+## Using public methods
+```csharp
+public class MyMapper : CollectionMapperRavenDB
+{
+    public MyMapper()
+    {
+
+    }
+}
+
+public class Main
+{
+    MyMapper myMapper = new MyMapper();
+
+    public Main()
+    {
+        myMapper
+          .Map<Apple>("FantasticFruits")
+          .Map<Banana>("FantasticFruits")
+          .Map<Strawberry>("CommonFruits");
+    }
+}
+```
+
 ## Merge Mappers
 You can create multiples mappers and merge them:
 
