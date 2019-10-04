@@ -1,4 +1,3 @@
-# Setting into RavenDB DocumentStore
 ```csharp
 public class RavenDBContextExample
 {
