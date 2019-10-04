@@ -39,30 +39,6 @@ public class FruitsMapper : CollectionMapperRavenDB
 }
 ```
 
-## Using public methods
-```csharp
-public class MyMapper : CollectionMapperRavenDB
-{
-    public MyMapper()
-    {
-
-    }
-}
-
-public class Main
-{
-    MyMapper myMapper = new MyMapper();
-
-    public Main()
-    {
-        myMapper
-          .Map<Apple>("FantasticFruits")
-          .Map<Banana>("FantasticFruits")
-          .Map<Strawberry>("CommonFruits");
-    }
-}
-```
-
 ## Merge Mappers
 You can create multiples mappers and merge them:
 
@@ -80,6 +56,40 @@ public class MyMapper : CollectionMapperRavenDB
 }
 ```
 In the above example, all mappings of class **FuitsMapper** come into **MyMapper**
+
+## Using public methods
+The methods **Map** and **Merge** are publics. These methods can be accessed outside the class:
+```csharp
+public class MyMapper : CollectionMapperRavenDB
+{
+    public MyMapper() { }
+}
+
+public class AnotherMapper : CollectionMapperRavenDB
+{
+    public AnotherMapper() { }
+}
+
+
+public class Main
+{
+    MyMapper myMapper = new MyMapper();
+    AnotherMapper anotherMapper = new AnotherMapper();
+
+    public Main()
+    {
+        myMapper
+          .Map("FantasticFruits", typeof(Apple), typeof(Banana))
+          .Map<Strawberry>("CommonFruits");
+
+       anotherMapper
+          .Map<Car>("Vehicles")
+          .Map<Tractor>("Vehicles")
+          .Map<Motorcycle>("Vehicles")
+          .Merge(myMapper);
+    }
+}
+```
 
 # Setting into RavenDB DocumentStore
 ```csharp
