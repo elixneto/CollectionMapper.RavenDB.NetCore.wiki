@@ -45,13 +45,13 @@ You can create multiples mappers and merge them:
 ```csharp
 public class MyMapper : CollectionMapperRavenDB
 {
-    public MyMapper()
+    public MyMapper(FruitsMapper fruitsMapper)
     {
         Map<Account>("Accounts");
         Map<Bank>("Banks");
         Map<User>("Users");
         
-        Merge(FruitsMapper);
+        Merge(fruitsMapper);
     }
 }
 ```
