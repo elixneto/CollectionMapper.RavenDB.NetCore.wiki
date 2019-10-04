@@ -1,0 +1,81 @@
+# Mapping Collections
+## Common Usage
+You need to create a class inheriting from **CollectionMapperRavenDB** class:
+
+```csharp
+public class MyMapper : CollectionMapperRavenDB
+{
+    public MyMapper()
+    {
+        Map<Account>("Accounts");
+        Map<Bank>("Banks");
+        Map<User>("Users");
+        ...
+        ...
+    }
+}
+```
+
+## Multiples classes to the same Collection
+```csharp
+public class FruitsMapper : CollectionMapperRavenDB
+{
+    public FruitsMapper()
+    {
+        Map<Apple>("Fruits");
+        Map<Banana>("Fruits");
+        Map<Strawberry>("Fruits");
+    }
+}
+```
+### Or
+```csharp
+public class FruitsMapper : CollectionMapperRavenDB
+{
+    public FruitsMapper()
+    {
+        Map<Apple, Banana, Strawbery>("Fruits");
+    }
+}
+```
+
+## Merge Mappers
+You can create multiples mappers and merge them:
+
+```csharp
+public class MyMapper : CollectionMapperRavenDB
+{
+    public MyMapper()
+    {
+        Map<Account>("Accounts");
+        Map<Bank>("Banks");
+        Map<User>("Users");
+        
+        Merge(FruitsMapper);
+    }
+}
+```
+In the example above, all mappings of class **FuitsMapper** come into **MyMapper**
+
+# Setting into RavenDB DocumentStore
+```csharp
+public class RavenDBContextExample
+{
+    private readonly MyMapper myMapper = new MyMapper();
+
+    public RavenDBContextExample()
+    {
+        using(IDocumentStore store = new DocumentStore
+        {
+                Urls = new[] { "your_RavenDB_server_URL" },
+                Database = "your_RavenDB_database_name",
+                
+                /* Here you set the collection mapper */
+                Conventions = {
+                    FindCollectionName = (type) => myMapper.FindCollectionBy(type)
+                }
+
+        }.Initialize())
+    }
+}
+```
