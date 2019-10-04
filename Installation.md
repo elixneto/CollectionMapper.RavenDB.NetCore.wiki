@@ -1,2 +1,2 @@
 ## Using NuGet
->install-package CollectionMapper.RavenDB.NetCore
+install-package CollectionMapper.RavenDB.NetCore
