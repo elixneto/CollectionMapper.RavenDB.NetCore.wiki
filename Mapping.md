@@ -34,7 +34,7 @@ public class FruitsMapper : CollectionMapperRavenDB
 {
     public FruitsMapper()
     {
-        Map<Apple, Banana, Strawberry>("Fruits");
+        Map("Fruits", Apple, Banana, Strawberry);
     }
 }
 ```
