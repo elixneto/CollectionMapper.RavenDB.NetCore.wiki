@@ -7,9 +7,9 @@ public class MyMapper : CollectionMapperRavenDB
 {
     public MyMapper()
     {
-        Map<Account>("Accounts");
-        Map<Bank>("Banks");
-        Map<User>("Users");
+        Map<Account>("MyUniqueAccounts");
+        Map<Bank>("SuperSpecialBanks");
+        Map<User>("xUsersx");
         ...
         ...
     }
