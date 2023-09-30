@@ -4,7 +4,7 @@ You need to create a class inheriting from **CollectionMapperRavenDB** class. <b
 Use the **Map** method to map the class between angle brackets to a particular collection:
 
 ```csharp
-public class MyMapper : CollectionMapperRavenDB
+public class MyMapper : RavenDBCollectionMapper
 {
     public MyMapper()
     {
@@ -19,7 +19,7 @@ public class MyMapper : CollectionMapperRavenDB
 
 ## Multiples classes to the same Collection
 ```csharp
-public class FruitsMapper : CollectionMapperRavenDB
+public class FruitsMapper : RavenDBCollectionMapper
 {
     public FruitsMapper()
     {
@@ -31,7 +31,7 @@ public class FruitsMapper : CollectionMapperRavenDB
 ```
 ### Or
 ```csharp
-public class FruitsMapper : CollectionMapperRavenDB
+public class FruitsMapper : RavenDBCollectionMapper
 {
     public FruitsMapper()
     {
@@ -44,7 +44,7 @@ public class FruitsMapper : CollectionMapperRavenDB
 You can create multiples mappers and merge them:
 
 ```csharp
-public class MyMapper : CollectionMapperRavenDB
+public class MyMapper : RavenDBCollectionMapper
 {
     public MyMapper(FruitsMapper fruitsMapper)
     {
@@ -61,12 +61,12 @@ public class MyMapper : CollectionMapperRavenDB
 ## Using public methods
 The methods **Map** and **Merge** are publics. These methods can be accessed outside the class:
 ```csharp
-public class MyMapper : CollectionMapperRavenDB
+public class MyMapper : RavenDBCollectionMapper
 {
     public MyMapper() { }
 }
 
-public class AnotherMapper : CollectionMapperRavenDB
+public class AnotherMapper : RavenDBCollectionMapper
 {
     public AnotherMapper() { }
 }
