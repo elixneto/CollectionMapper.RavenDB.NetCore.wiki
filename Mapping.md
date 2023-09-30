@@ -10,7 +10,7 @@ public class MyMapper : CollectionMapperRavenDB
     {
         Map<Account>("MyUniqueAccounts");
         Map<Bank>("SuperSpecialBanks");
-        Map<User>("xUsersx");
+        Map<User>("USER");
         ...
         ...
     }
@@ -56,7 +56,7 @@ public class MyMapper : CollectionMapperRavenDB
     }
 }
 ```
->In the above example, all mappings of class **FuitsMapper** come into **MyMapper**
+>In the above example, all mappings of class **FuitsMapper** came into **MyMapper**
 
 ## Using public methods
 The methods **Map** and **Merge** are publics. These methods can be accessed outside the class:
