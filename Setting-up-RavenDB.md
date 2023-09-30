@@ -20,7 +20,7 @@ public class RavenDBContextExample
                     /* Here you can use the contract resolver to ignore the private properties */
                     Serialization = new NewtonsoftJsonSerializationConventions
                     {
-                        JsonContractResolver  = myCustomMapper.GetPropertiesContract()
+                        JsonContractResolver  = myMapper.GetPropertiesContract()
                     }
                 }
 
