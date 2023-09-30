@@ -19,4 +19,3 @@ public class RavenDBContextExample
     }
 }
 ```
-If some classes are not mapped, the **DocumentConvention.DefaultGetCollectionNames** is used instead
